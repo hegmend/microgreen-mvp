@@ -13,6 +13,25 @@ if (typeof Fancybox !== "undefined") {
   });
 }
 
+/* ---------- Відео: «фасад» YouTube ---------- */
+// До кліку показуємо лише картинку з кнопкою. iframe створюється після натискання,
+// тому сторінка не вантажить плеєр YouTube (~600 КБ JS) і не ставить сторонні cookie.
+const videoPlay = document.getElementById("video-play");
+videoPlay?.addEventListener("click", () => {
+  const id = videoPlay.dataset.videoId;
+  if (!/^[\w-]{11}$/.test(id)) return; // id YouTube — 11 символів: літери, цифри, _ і -
+  const iframe = el("iframe", {
+    class: "absolute inset-0 h-full w-full border-0",
+    src: `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`,
+    title: "Відео: як вирощують мікрозелень на фермі Microgreen",
+    allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+    referrerpolicy: "strict-origin-when-cross-origin",
+    allowfullscreen: true,
+  });
+  videoPlay.replaceWith(iframe);
+  iframe.focus();
+});
+
 /* ---------- FAQ ---------- */
 const faqList = document.getElementById("faq-list");
 

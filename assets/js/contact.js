@@ -88,7 +88,8 @@ function formatPhone(digits) {
 }
 
 function onPhoneInput(event) {
-  let digits = extractDigits(fields.phone.value);
+  let digits = extractDigits(pastedText !== null ? pastedText : fields.phone.value);
+  pastedText = null;
   // Backspace по дужці чи дефісу не видаляє цифру — видаляємо останню цифру самі.
   if (event.inputType?.startsWith("delete") && digits === previousDigits) {
     digits = digits.slice(0, -1);
@@ -109,12 +110,12 @@ fields.phone.addEventListener("focus", () => {
 });
 fields.phone.addEventListener("input", onPhoneInput);
 
-// Вставка з буфера: беремо лише вставлений номер, а не склеюємо його з префіксом.
+// Вставка з буфера: стандартну вставку НЕ блокуємо (це погіршує доступність і зручність —
+// Lighthouse позначає таке як помилку), а лише запам'ятовуємо вставлений текст,
+// щоб у події input розібрати саме його, а не склейку з префіксом «+380».
+let pastedText = null;
 fields.phone.addEventListener("paste", (event) => {
-  event.preventDefault();
-  previousDigits = extractDigits(event.clipboardData.getData("text"));
-  fields.phone.value = formatPhone(previousDigits);
-  fields.phone.dispatchEvent(new Event("input", { bubbles: true }));
+  pastedText = event.clipboardData ? event.clipboardData.getData("text") : null;
 });
 
 /* ---------- 3. UI-стани поля ---------- */

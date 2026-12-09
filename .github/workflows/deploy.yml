@@ -90,4 +90,4 @@ jobs:
             https://microgreen-mvp.vercel.app/about.html
             https://microgreen-mvp.vercel.app/contacts.html
           uploadArtifacts: true
-          temporaryPublicStorage: true
+          temporaryPublicStorage: false
