@@ -1,0 +1,8 @@
+node_modules
+.github
+scripts
+css/tailwind.src.css
+tailwind.config.cjs
+package.json
+package-lock.json
+.htmlvalidate.json

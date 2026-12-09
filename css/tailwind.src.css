@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Повторювані елементи інтерфейсу зібрано в компоненти (@apply), щоб HTML лишався коротким.
+   Кожен компонент має варіант для темної теми (dark:). */
+@layer base {
+  body { @apply bg-white text-ink antialiased dark:bg-night dark:text-night-muted; }
+  h1, h2, h3 { @apply dark:text-white; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-12 md:py-16; }
+  .section-soft { @apply bg-surface-soft dark:bg-night-surface; }
+  .section-head { @apply mb-8; }
+  .section-title { @apply mb-2 font-heading text-2xl font-bold leading-[1.2] tracking-[-0.01em] text-ink-strong md:text-[32px] dark:text-white; }
+  .section-lead { @apply m-0 max-w-2xl text-base text-ink-muted dark:text-night-muted; }
+  .eyebrow { @apply m-0 text-xs font-bold uppercase tracking-wide text-accent-strong dark:text-night-accent; }
+  .page-hero { @apply bg-darkest py-10 text-white md:py-14; }
+  .page-title { @apply mb-3 font-heading text-3xl font-bold leading-[1.15] tracking-[-0.02em] md:text-[42px]; }
+  .breadcrumbs { @apply mb-3 flex flex-wrap gap-2 text-sm text-ink-on-dark-muted; }
+
+  .focus-ring { @apply focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus; }
+  .btn-primary { @apply inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-btn bg-primary px-6 py-3 text-center font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-primary-hover hover:shadow-card focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none md:w-auto; }
+  .btn-secondary { @apply inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-btn border border-line-strong bg-white px-6 py-3 text-center font-semibold text-ink-strong transition-colors duration-200 hover:border-accent-strong hover:text-accent-strong focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus md:w-auto dark:border-night-line dark:bg-night-raised dark:text-white dark:hover:border-night-accent dark:hover:text-night-accent; }
+  .btn-outline-light { @apply inline-flex min-h-12 w-full items-center justify-center rounded-btn border border-white/40 px-6 py-3 text-center font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus md:w-auto; }
+
+  .nav-link { @apply inline-flex min-h-11 items-center rounded-btn px-2 text-sm font-semibold transition-colors duration-200 hover:text-primary focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:hover:text-night-accent; }
+  .nav-link[aria-current="page"] { @apply text-accent-strong underline decoration-2 underline-offset-8 dark:text-night-accent; }
+  .nav-link-mobile { @apply flex min-h-11 items-center rounded-btn px-3 text-sm font-semibold hover:bg-surface-soft hover:text-primary focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:hover:bg-night-raised dark:hover:text-night-accent; }
+  .nav-link-mobile[aria-current="page"] { @apply bg-surface-tint text-accent-strong dark:bg-night-raised dark:text-night-accent; }
+  .icon-btn { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-btn text-ink hover:bg-surface-soft focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-white dark:hover:bg-night-raised; }
+
+  .card { @apply rounded-card border border-line bg-white p-5 shadow-card dark:border-night-line dark:bg-night-surface dark:shadow-none; }
+  .card-title { @apply mb-2 mt-3 font-heading text-lg font-bold text-ink-strong dark:text-white; }
+  .card-text { @apply m-0 text-sm text-ink-muted dark:text-night-muted; }
+  .icon-badge { @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface-tint text-xl text-accent-strong dark:bg-night-raised dark:text-night-accent; }
+  .step-num { @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-strong text-xs font-bold text-white dark:bg-night-accent dark:text-night; }
+  .link { @apply font-semibold text-accent-strong underline underline-offset-2 hover:text-primary focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-night-accent; }
+  .social-link { @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-base hover:border-accent hover:text-accent focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus; }
+  .chip { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-control bg-surface-control px-4 text-sm font-semibold text-ink transition-colors hover:border-accent-strong has-[:checked]:border-accent-strong has-[:checked]:bg-accent-strong has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:border-night-line dark:bg-night-raised dark:text-night-muted dark:has-[:checked]:border-night-accent dark:has-[:checked]:bg-night-accent dark:has-[:checked]:text-night; }
+
+  /* Поля форм */
+  .label { @apply mb-1.5 block text-sm font-bold text-ink-strong dark:text-white; }
+  .input { @apply min-h-12 w-full min-w-0 rounded-btn border border-line-control bg-surface-control px-3 py-2 text-base text-ink placeholder:text-ink-muted transition-[border-color,box-shadow] duration-200 hover:border-line-strong focus:border-accent-strong focus:outline-none focus-visible:ring-4 focus-visible:ring-focus/30 motion-reduce:transition-none dark:border-night-line dark:bg-night-raised dark:text-white dark:placeholder:text-night-muted; }
+  .input-error { @apply border-red-600 bg-red-50 dark:border-red-400 dark:bg-red-950/40; }
+  .input-ok { @apply border-green-600 dark:border-green-400; }
+  .field-error { @apply m-0 mt-1 min-h-5 text-sm text-red-700 dark:text-red-300; }
+  .hint { @apply m-0 mt-1 text-xs text-ink-muted dark:text-night-muted; }
+
+  /* Варіанти вибору в конструкторі та калькуляторі */
+  .option-tile { @apply flex h-full cursor-pointer flex-col rounded-btn border border-line-control bg-surface-control p-3 text-left transition-colors hover:border-accent-strong has-[:checked]:border-2 has-[:checked]:border-accent-strong has-[:checked]:bg-surface-tint has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:border-night-line dark:bg-night-raised dark:hover:border-night-accent dark:has-[:checked]:border-night-accent dark:has-[:checked]:bg-night-line; }
+  .option-row { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-btn border border-line-control bg-surface-control px-3 text-sm text-ink has-[:checked]:border-accent-strong has-[:checked]:bg-surface-tint has-[:checked]:text-accent-strong has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:border-night-line dark:bg-night-raised dark:text-night-muted dark:has-[:checked]:border-night-accent dark:has-[:checked]:bg-night-line dark:has-[:checked]:text-white; }
+
+  /* Стан «дані завантажуються / помилка завантаження» для блоків з data.json */
+  .skeleton { @apply animate-pulse rounded-card bg-surface-tint motion-reduce:animate-none dark:bg-night-raised; }
+  .state-box { @apply rounded-card border border-dashed border-line-strong p-6 text-center text-sm text-ink-muted dark:border-night-line dark:text-night-muted; }
+
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-btn focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-ink-strong; }
+}

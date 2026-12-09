@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Рецепти з мікрозеленню гороху | Microgreen</title>
+    <meta name="description" content="Рецепти з паростками гороху: тости, омлет, смузі, салати, боули й паста. Фільтр за категорією, часом приготування та інгредієнтами." />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      /* Тема до першого малювання: збережений вибір або тема ОС (без «білого спалаху») */
+      (function () {
+        try {
+          var saved = localStorage.getItem("mg-theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="canonical" href="https://microgreen-mvp.vercel.app/recipes.html" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml" />
+
+    <!-- Open Graph: картка сайту при поширенні в соцмережах і месенджерах -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Microgreen" />
+    <meta property="og:url" content="https://microgreen-mvp.vercel.app/recipes.html" />
+    <meta property="og:title" content="Рецепти з мікрозеленню гороху | Microgreen" />
+    <meta property="og:description" content="Рецепти з паростками гороху: тости, омлет, смузі, салати, боули й паста. Фільтр за категорією, часом приготування та інгредієнтами." />
+    <meta property="og:image" content="https://microgreen-mvp.vercel.app/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Лоток живої мікрозелені гороху і логотип Microgreen" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" /></noscript>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tailwind.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти до змісту</a>
+
+    <header class="sticky top-0 z-50 border-b border-transparent bg-white text-ink shadow-header dark:border-night-line dark:bg-night dark:text-white dark:shadow-none">
+      <div class="container-site flex min-h-[72px] items-center justify-between gap-3">
+        <a class="inline-flex min-h-11 items-center rounded-btn focus-ring" href="index.html">
+          <img class="h-4 w-auto dark:brightness-0 dark:invert" src="assets/images/logo.svg" alt="Microgreen — на головну" width="628" height="80" />
+        </a>
+
+        <nav class="hidden lg:block" aria-label="Основне меню">
+          <ul class="m-0 flex list-none items-center gap-1 p-0 xl:gap-3">
+            <li><a class="nav-link" href="index.html">Головна</a></li>
+            <li><a class="nav-link" href="subscription.html">Підписка</a></li>
+            <li><a class="nav-link" href="recipes.html" aria-current="page">Рецепти</a></li>
+            <li><a class="nav-link" href="about.html">Про ферму</a></li>
+            <li><a class="nav-link" href="contacts.html">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-1">
+          <button id="theme-toggle" class="icon-btn text-lg" type="button" aria-pressed="false" aria-label="Увімкнути темну тему">
+            <svg class="ico theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          </button>
+          <a class="btn-primary hidden lg:inline-flex" href="subscription.html#builder">Зібрати підписку</a>
+          <button id="menu-toggle" class="icon-btn text-lg lg:hidden" type="button" aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false">
+            <span data-icon-open><svg class="ico" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></span><span data-icon-close class="hidden"><svg class="ico" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="hidden border-t border-line px-4 pb-5 pt-3 dark:border-night-line lg:hidden" aria-label="Основне меню (мобільне)">
+        <ul class="m-0 flex list-none flex-col gap-1 p-0">
+            <li><a class="nav-link-mobile" href="index.html">Головна</a></li>
+            <li><a class="nav-link-mobile" href="subscription.html">Підписка</a></li>
+            <li><a class="nav-link-mobile" href="recipes.html" aria-current="page">Рецепти</a></li>
+            <li><a class="nav-link-mobile" href="about.html">Про ферму</a></li>
+            <li><a class="nav-link-mobile" href="contacts.html">Контакти</a></li>
+        </ul>
+        <a class="btn-primary mt-3 w-full" href="subscription.html#builder">Зібрати підписку</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container-site">
+          <nav aria-label="Хлібні крихти">
+            <ol class="breadcrumbs m-0 list-none p-0">
+              <li><a class="underline-offset-2 hover:underline focus-ring" href="index.html">Головна</a></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">Рецепти</li>
+            </ol>
+          </nav>
+          <h1 id="page-title" class="page-title">Рецепти з мікрозеленню гороху</h1>
+          <p class="m-0 max-w-2xl text-base text-ink-on-dark-muted">Сніданки, салати, основні страви й напої, де паростки гороху — головний смак. Фільтруйте за категорією, часом приготування та інгредієнтами.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="filters-title">
+        <div class="container-site">
+          <h2 id="filters-title" class="sr-only">Фільтри рецептів</h2>
+          <form id="recipe-filters" class="card mb-6 grid gap-4" role="search" novalidate>
+            <div class="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <div class="min-w-0">
+                <label class="label" for="recipe-search">Пошук за назвою або інгредієнтом</label>
+                <input id="recipe-search" class="input" type="search" name="q" maxlength="40" autocomplete="off"
+                  placeholder="Наприклад, авокадо або суп" aria-describedby="recipe-search-error" />
+                <p id="recipe-search-error" class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="min-w-0">
+                <label class="label" for="recipe-time">Час приготування</label>
+                <select id="recipe-time" class="input" name="time">
+                  <option value="0">Будь-який</option>
+                  <option value="10">До 10 хв</option>
+                  <option value="15">До 15 хв</option>
+                  <option value="20">До 20 хв</option>
+                  <option value="30">До 30 хв</option>
+                </select>
+              </div>
+              <div class="min-w-0">
+                <label class="label" for="recipe-sort">Сортування</label>
+                <select id="recipe-sort" class="input" name="sort">
+                  <option value="default">Рекомендовані</option>
+                  <option value="time">Спершу швидкі</option>
+                  <option value="name">За назвою (А–Я)</option>
+                  <option value="grams">Найбільше гороху</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="m-0 min-w-0 border-0 p-0">
+              <legend class="mb-2 text-sm font-bold text-ink-strong dark:text-white">Категорія</legend>
+              <div id="category-chips" class="flex flex-wrap gap-2">
+                <span class="skeleton h-11 w-64" aria-hidden="true"></span>
+              </div>
+            </fieldset>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+                <input id="recipe-veg" class="h-5 w-5 accent-accent-strong" type="checkbox" name="veg" /> Лише вегетаріанські
+              </label>
+              <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+                <input id="recipe-fav" class="h-5 w-5 accent-accent-strong" type="checkbox" name="fav" /> Лише обрані ♥
+              </label>
+              <button id="recipe-reset" class="link ml-auto min-h-11 text-sm" type="button">Скинути фільтри</button>
+            </div>
+          </form>
+
+          <p id="recipes-count" class="mb-4 text-sm font-semibold text-ink-muted dark:text-night-muted" role="status"></p>
+          <ul id="recipes-grid" class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3"></ul>
+          <p class="mt-6 text-xs text-ink-muted dark:text-night-muted">Ілюстрації страв створено генеративним ШІ (Claude) у фірмовому стилі Microgreen.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-darkest py-10 text-sm text-white">
+      <div class="container-site grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <img class="mb-3 h-4 w-auto brightness-0 invert" src="assets/images/logo.svg" alt="Microgreen" width="628" height="80" loading="lazy" />
+          <p class="m-0 max-w-xs text-ink-on-dark-muted">Жива мікрозелень гороху за підпискою. Вертикальна ферма у Львові.</p>
+          <ul class="mt-4 flex list-none gap-2 p-0">
+            <li><a class="social-link" href="https://www.instagram.com/" aria-label="Microgreen в Instagram" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+            <li><a class="social-link" href="https://www.facebook.com/" aria-label="Microgreen у Facebook" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></a></li>
+            <li><a class="social-link" href="https://t.me/" aria-label="Microgreen у Telegram" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg></a></li>
+          </ul>
+        </div>
+        <nav aria-label="Сторінки сайту">
+          <h2 class="mb-3 font-heading text-base font-bold">Сторінки</h2>
+          <ul class="m-0 grid list-none gap-2 p-0 text-ink-on-dark-muted">
+              <li><a class="hover:text-accent focus-ring" href="index.html">Головна</a></li>
+              <li><a class="hover:text-accent focus-ring" href="subscription.html">Підписка</a></li>
+              <li><a class="hover:text-accent focus-ring" href="recipes.html">Рецепти</a></li>
+              <li><a class="hover:text-accent focus-ring" href="about.html">Про ферму</a></li>
+              <li><a class="hover:text-accent focus-ring" href="contacts.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="mb-3 font-heading text-base font-bold">Контакти</h2>
+          <address class="grid gap-2 not-italic text-ink-on-dark-muted">
+            <span>м. Львів, вул. Степана Бандери, 34А</span>
+            <a class="hover:text-accent focus-ring" href="tel:+380000000000">+380&nbsp;00&nbsp;000&nbsp;00&nbsp;00</a>
+            <a class="hover:text-accent focus-ring" href="mailto:hello@microgreen.example">hello@microgreen.example</a>
+          </address>
+        </div>
+      </div>
+      <div class="container-site mt-8 border-t border-white/15 pt-5 text-ink-on-dark-muted">
+        <p class="m-0">© 2026 Microgreen · Навчальний проєкт, НУ «Львівська політехніка» ·
+          <a class="underline underline-offset-2 hover:text-accent focus-ring" href="https://github.com/hegmend/microgreen-mvp" target="_blank" rel="noopener noreferrer">код на GitHub</a></p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script type="module" src="assets/js/common.js"></script>
+    <script type="module" src="assets/js/recipes.js"></script>
+  </body>
+</html>

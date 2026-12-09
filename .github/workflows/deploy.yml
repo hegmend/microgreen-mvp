@@ -1,0 +1,93 @@
+# CI/CD Microgreen MVP: при кожному push у main
+#   1) test   — збирає Tailwind, перевіряє HTML (html-validate), синтаксис JS, структуру data.json;
+#   2) deploy — лише якщо тести пройшли: публікує сайт на Vercel (production);
+#   3) audit  — запускає Google Lighthouse для опублікованого сайту і зберігає звіт.
+# Секрети задаються в GitHub → Settings → Secrets and variables → Actions:
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID (у коді ключів немає).
+name: CI/CD — test, deploy to Vercel, Lighthouse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dev tools (Tailwind CLI, html-validate)
+        run: npm ci
+
+      - name: Build Tailwind CSS and check it is committed
+        run: |
+          npm run build:css
+          git diff --exit-code -- css/tailwind.css || (echo "::error::css/tailwind.css застарів — запустіть npm run build:css і закомітьте" && exit 1)
+
+      - name: Validate HTML
+        run: npm run lint:html
+
+      - name: Check JavaScript syntax
+        run: npm run check:js
+
+      - name: Check data/data.json
+        run: npm run check:data
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel project settings
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy to production
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Опубліковано: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  audit:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lighthouse (mobile) for 5 pages
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://microgreen-mvp.vercel.app/
+            https://microgreen-mvp.vercel.app/subscription.html
+            https://microgreen-mvp.vercel.app/recipes.html
+            https://microgreen-mvp.vercel.app/about.html
+            https://microgreen-mvp.vercel.app/contacts.html
+          uploadArtifacts: true
+          temporaryPublicStorage: true
