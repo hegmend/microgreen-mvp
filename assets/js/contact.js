@@ -84,17 +84,44 @@ function formatPhone(digits) {
   return out;
 }
 
+// Скільки цифр номера стоїть ліворуч від позиції pos у «сирому» значенні поля.
+function digitsBefore(value, pos) {
+  const head = value.slice(0, pos);
+  const rest = head.startsWith("+380") ? head.slice(4) : head;
+  return rest.replace(/\D/g, "").length;
+}
+
+// Позиція курсора у відформатованому рядку одразу після n-ї цифри.
+function caretAfterDigit(formatted, n) {
+  if (n <= 0) return Math.min(formatted.length, PHONE_PREFIX.length + 1);
+  let seen = 0;
+  for (let i = PHONE_PREFIX.length; i < formatted.length; i++) {
+    if (/\d/.test(formatted[i]) && ++seen === n) return i + 1;
+  }
+  return formatted.length;
+}
+
 function onPhoneInput(event) {
-  let digits = extractDigits(pastedText !== null ? pastedText : fields.phone.value);
-  pastedText = null;
-  // Backspace по дужці чи дефісу не видаляє цифру — видаляємо останню цифру самі.
+  const raw = fields.phone.value;
+  const usePasted = pasted !== null && pasted.replacesAll;
+  let digits = extractDigits(usePasted ? pasted.text : raw);
+  let caretDigits = usePasted ? digits.length : digitsBefore(raw, fields.phone.selectionStart ?? raw.length);
+  pasted = null;
+
+  // Backspace / Delete по дужці, пробілу чи дефісу не змінив цифр —
+  // видаляємо цифру поруч із курсором (а не останню в номері).
   if (event.inputType?.startsWith("delete") && digits === previousDigits) {
-    digits = digits.slice(0, -1);
+    const index = event.inputType === "deleteContentForward" ? caretDigits : caretDigits - 1;
+    if (index >= 0 && index < digits.length) {
+      digits = digits.slice(0, index) + digits.slice(index + 1);
+      caretDigits = index;
+    }
   }
   previousDigits = digits;
-  fields.phone.value = formatPhone(digits);
-  const end = fields.phone.value.length;
-  fields.phone.setSelectionRange(end, end);
+  const formatted = formatPhone(digits);
+  fields.phone.value = formatted;
+  const caret = caretAfterDigit(formatted, Math.min(caretDigits, digits.length));
+  fields.phone.setSelectionRange(caret, caret);
 }
 
 fields.phone.addEventListener("focus", () => {
@@ -108,11 +135,21 @@ fields.phone.addEventListener("focus", () => {
 fields.phone.addEventListener("input", onPhoneInput);
 
 // Вставка з буфера: стандартну вставку НЕ блокуємо (це погіршує доступність і зручність —
-// Lighthouse позначає таке як помилку), а лише запам'ятовуємо вставлений текст,
-// щоб у події input розібрати саме його, а не склейку з префіксом «+380».
-let pastedText = null;
+// Lighthouse позначає таке як помилку). Якщо вставляють у порожнє поле або замість усього номера,
+// у події input розбираємо саме вставлений текст (без склейки з префіксом «+380»);
+// вставка в середину номера обробляється як звичайне редагування.
+let pasted = null;
 fields.phone.addEventListener("paste", (event) => {
-  pastedText = event.clipboardData ? event.clipboardData.getData("text") : null;
+  const { value, selectionStart, selectionEnd } = fields.phone;
+  const replacesAll = extractDigits(value) === "" || (selectionStart <= PHONE_PREFIX.length && selectionEnd === value.length);
+  pasted = { text: event.clipboardData ? event.clipboardData.getData("text") : "", replacesAll };
+});
+
+// Автозаповнення браузера може змінити поле без звичайного input — нормалізуємо ще й на change.
+fields.phone.addEventListener("change", () => {
+  const digits = extractDigits(fields.phone.value);
+  previousDigits = digits;
+  fields.phone.value = digits ? formatPhone(digits) : "";
 });
 
 /* ---------- 3. UI-стани поля ---------- */

@@ -6,3 +6,4 @@ tailwind.config.cjs
 package.json
 package-lock.json
 .htmlvalidate.json
+tests

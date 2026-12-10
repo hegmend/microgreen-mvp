@@ -46,7 +46,7 @@ assets/js/home.js, about.js, contact.js — логіка інших сторін
 assets/recipes/*.svg        — ілюстрації страв (згенеровані ШІ у фірмовому стилі)
 css/style.css               — шрифти, стилі бібліотек; css/tailwind.css — зібраний Tailwind
 scripts/                    — перевірки для CI (синтаксис JS, структура data.json)
-tests/                      — unit-тести Node.js для розрахунку та валідації
+tests/                      — unit-тести Node.js (розрахунок, валідація) і tests/e2e — сценарії Playwright
 .github/workflows/deploy.yml — CI/CD
 ```
 
@@ -84,12 +84,13 @@ npm install
 npm run build:css
 npm test        # html-validate + синтаксис JS + перевірка data.json
 npm run test:unit # unit-тести на вбудованому node:test
+npm run test:e2e  # 66 сценаріїв у браузері (Python + Playwright; сайт на http://localhost:8765)
 ```
 
 ## CI/CD
 
 `.github/workflows/deploy.yml` — при кожному `git push` у `main`:
-1. **test** — збірка Tailwind і перевірка, що `css/tailwind.css` закомічено, `html-validate`, `node --check` для JS, перевірка `data.json` і unit-тести `node:test`;
+1. **test** — збірка Tailwind і перевірка, що `css/tailwind.css` закомічено, `html-validate`, `node --check` для JS, перевірка `data.json`, unit-тести `node:test` і 66 e2e-сценаріїв Playwright у Chromium;
 2. **deploy** — лише після успішних тестів: Vercel CLI публікує сайт (секрети `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`);
 3. **audit** — Lighthouse CI перевіряє 5 сторінок опублікованого сайту й зберігає звіти.
 
