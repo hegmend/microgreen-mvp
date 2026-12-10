@@ -48,6 +48,9 @@ jobs:
       - name: Check data/data.json
         run: npm run check:data
 
+      - name: Run unit tests
+        run: npm run test:unit
+
   deploy:
     needs: test
     if: github.event_name != 'pull_request'

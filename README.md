@@ -17,7 +17,7 @@
 | Підписка | `subscription.html` | **Конструктор підписки** (обсяг, частота, тривалість, додатки, промокод) + калькулятор денної норми |
 | Рецепти | `recipes.html` | Каталог із `data.json`: пошук, категорії, час, вегетаріанські, обране, сортування; рецепт у Fancybox |
 | Про ферму | `about.html` | Історія, відео YouTube, галерея Fancybox, FAQ із `data.json` |
-| Контакти | `contacts.html` | Форма заявки з RegEx-валідацією і маскою телефону, план із конструктора, Google Maps |
+| Контакти | `contacts.html` | Форма заявки з RegEx-валідацією і маскою телефону, план із конструктора, Google Maps із фасадом-заглушкою |
 | 404 | `404.html` | Сторінка «не знайдено» |
 
 ## Технології
@@ -36,14 +36,17 @@ index.html, subscription.html, recipes.html, about.html, contacts.html, 404.html
 data/data.json              — контент: тарифи, додатки, промокоди, рецепти, відгуки, FAQ
 assets/js/common.js         — тема (localStorage), мобільне меню, підключення аналітики
 assets/js/modules/api.js    — loadData(): fetch + async/await, timeout, обробка помилок
+assets/js/modules/pricing.js — чиста функція розрахунку вартості підписки
 assets/js/modules/ui.js     — створення DOM-елементів, форматування цін, безпечний localStorage
 assets/js/modules/calculator.js — калькулятор денної норми
 assets/js/subscription.js   — конструктор підписки
 assets/js/recipes.js        — каталог і фільтри рецептів
+assets/js/map-facade.js     — завантаження Google Maps після кліку
 assets/js/home.js, about.js, contact.js — логіка інших сторінок
 assets/recipes/*.svg        — ілюстрації страв (згенеровані ШІ у фірмовому стилі)
 css/style.css               — шрифти, стилі бібліотек; css/tailwind.css — зібраний Tailwind
 scripts/                    — перевірки для CI (синтаксис JS, структура data.json)
+tests/                      — unit-тести Node.js для розрахунку та валідації
 .github/workflows/deploy.yml — CI/CD
 ```
 
@@ -80,12 +83,13 @@ VS Code → розширення **Live Server** → «Open with Live Server» �
 npm install
 npm run build:css
 npm test        # html-validate + синтаксис JS + перевірка data.json
+npm run test:unit # unit-тести на вбудованому node:test
 ```
 
 ## CI/CD
 
 `.github/workflows/deploy.yml` — при кожному `git push` у `main`:
-1. **test** — збірка Tailwind і перевірка, що `css/tailwind.css` закомічено, `html-validate`, `node --check` для JS, перевірка `data.json`;
+1. **test** — збірка Tailwind і перевірка, що `css/tailwind.css` закомічено, `html-validate`, `node --check` для JS, перевірка `data.json` і unit-тести `node:test`;
 2. **deploy** — лише після успішних тестів: Vercel CLI публікує сайт (секрети `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`);
 3. **audit** — Lighthouse CI перевіряє 5 сторінок опублікованого сайту й зберігає звіти.
 
@@ -95,7 +99,8 @@ npm test        # html-validate + синтаксис JS + перевірка dat
 - Увесь текст із даних і з полів вводу вставляється через `textContent` або `escapeHtml` (захист від XSS).
 - Ключів і паролів у коді немає; токен Vercel зберігається в GitHub Secrets.
 - Промокоди в `data.json` видно будь-кому — у реальному сервісі їх перевіряє сервер. Клієнтська валідація форми теж лише для зручності: сервер мав би повторити ці перевірки.
-- Заголовки безпеки (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) задано у `vercel.json`.
+- Заголовки безпеки (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, `Strict-Transport-Security`, `Cross-Origin-Opener-Policy`) задано у `vercel.json`.
+- Content-Security-Policy без `unsafe-inline` для скриптів: дозволено лише власні файли, jsDelivr і sha256-хеш inline-скрипта теми; iframe — тільки YouTube (nocookie) і Google Maps.
 
 ## Джерела контенту
 

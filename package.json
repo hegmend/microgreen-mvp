@@ -9,6 +9,7 @@
     "lint:html": "html-validate \"*.html\"",
     "check:js": "node scripts/check-js.mjs",
     "check:data": "node scripts/check-data.mjs",
+    "test:unit": "node --test",
     "test": "npm run lint:html && npm run check:js && npm run check:data"
   },
   "devDependencies": {
